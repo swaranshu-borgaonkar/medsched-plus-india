@@ -1,0 +1,545 @@
+/* index.css - Enhanced styles for professional healthcare platform */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* Custom CSS Variables */
+:root {
+  /* Updated color palette to match the MedSched+ logo
+     The primary color is a deep navy and the secondary a brighter royal blue */
+  --medical-primary: #0d3b66;
+  --medical-secondary: #2a7de1;
+  --medical-success: #10b981;
+  --medical-warning: #f59e0b;
+  --medical-danger: #ef4444;
+  --medical-dark: #1f2937;
+  --medical-light: #f9fafb;
+}
+
+/* Base Styles */
+@layer base {
+  body {
+    @apply antialiased text-gray-900 bg-gray-50;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-400 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-500;
+  }
+}
+
+/* Component Styles */
+@layer components {
+  /* Professional Button Styles */
+  .btn-primary {
+    @apply bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-xl font-medium 
+           hover:shadow-lg transform hover:scale-[1.02] transition-all duration-200 
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-gray-700 px-6 py-3 rounded-xl font-medium border border-gray-300
+           hover:bg-gray-50 hover:shadow-md transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 text-white px-6 py-3 rounded-xl font-medium
+           hover:bg-red-700 hover:shadow-lg transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Card Styles */
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-gray-100 p-6;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-lg hover:border-gray-200 transition-all duration-200 cursor-pointer;
+  }
+
+  /* Input Styles */
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-xl 
+           focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent 
+           transition-all duration-200 placeholder-gray-400;
+  }
+
+  .input-error {
+    @apply input-field border-red-500 focus:ring-red-500;
+  }
+
+  /* Professional Badge Styles */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply badge bg-blue-100 text-blue-800;
+  }
+
+  .badge-success {
+    @apply badge bg-green-100 text-green-800;
+  }
+
+  .badge-warning {
+    @apply badge bg-yellow-100 text-yellow-800;
+  }
+
+  .badge-danger {
+    @apply badge bg-red-100 text-red-800;
+  }
+
+  /* Status Indicators */
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .status-online {
+    @apply status-dot bg-green-500 animate-pulse;
+  }
+
+  .status-offline {
+    @apply status-dot bg-gray-400;
+  }
+
+  .status-busy {
+    @apply status-dot bg-red-500;
+  }
+
+  /* Professional Table Styles */
+  .table-container {
+    @apply overflow-x-auto rounded-xl border border-gray-200;
+  }
+
+  .table {
+    @apply min-w-full divide-y divide-gray-200;
+  }
+
+  .table-header {
+    @apply bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider px-6 py-3;
+  }
+
+  .table-cell {
+    @apply px-6 py-4 whitespace-nowrap text-sm text-gray-900;
+  }
+
+  /* Loading States */
+  .skeleton {
+    @apply animate-pulse bg-gray-200 rounded;
+  }
+
+  .skeleton-text {
+    @apply skeleton h-4 w-full mb-2;
+  }
+
+  .skeleton-button {
+    @apply skeleton h-10 w-32;
+  }
+
+  /* Professional Wrenchtip */
+  .Wrenchtip {
+    @apply relative inline-block;
+  }
+
+  .Wrenchtip-content {
+    @apply absolute z-10 px-3 py-2 text-xs font-medium text-white bg-gray-900 rounded-lg shadow-sm
+           opacity-0 invisible transition-all duration-200 whitespace-nowrap
+           bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2;
+  }
+
+  .Wrenchtip:hover .Wrenchtip-content {
+    @apply opacity-100 visible;
+  }
+
+  /* Navigation Active States */
+  .nav-item {
+    @apply flex items-center px-4 py-3 text-gray-700 rounded-xl transition-all duration-200
+           hover:bg-medical-primary/10 hover:text-medical-primary;
+  }
+
+  .nav-item-active {
+    @apply bg-gradient-to-r from-medical-primary to-medical-secondary text-white shadow-lg;
+  }
+
+  /* Professional Form Group */
+  .form-group {
+    @apply space-y-2;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-gray-700;
+  }
+
+  .form-helper {
+    @apply text-xs text-gray-500 mt-1;
+  }
+
+  .form-error {
+    @apply text-xs text-red-600 mt-1;
+  }
+
+  /* Alert Styles */
+  .alert {
+    @apply p-4 rounded-xl border flex items-start;
+  }
+
+  .alert-info {
+    @apply alert bg-blue-50 border-blue-200 text-blue-800;
+  }
+
+  .alert-success {
+    @apply alert bg-green-50 border-green-200 text-green-800;
+  }
+
+  .alert-warning {
+    @apply alert bg-yellow-50 border-yellow-200 text-yellow-800;
+  }
+
+  .alert-error {
+    @apply alert bg-red-50 border-red-200 text-red-800;
+  }
+
+  /* Modal Overlay */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4;
+  }
+
+  .modal-content {
+    @apply bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto;
+  }
+
+  /* Professional Dropdown */
+  .dropdown {
+    @apply absolute mt-2 bg-white rounded-xl shadow-lg border border-gray-200 z-50;
+  }
+
+  .dropdown-item {
+    @apply px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer;
+  }
+
+  /* Healthcare Specific Components */
+  .patient-card {
+    @apply card hover:shadow-md transition-all duration-200 border-l-4 border-medical-primary;
+  }
+
+  .appointment-slot {
+    @apply p-3 border border-gray-200 rounded-lg hover:border-medical-primary hover:bg-medical-primary/5 
+           transition-all duration-200 cursor-pointer;
+  }
+
+  .appointment-slot-selected {
+    @apply appointment-slot bg-medical-primary/10 border-medical-primary;
+  }
+
+  /* Tab Navigation */
+  .tab-nav {
+    @apply flex space-x-1 bg-gray-100 p-1 rounded-xl;
+  }
+
+  .tab-item {
+    @apply flex-1 py-2 px-4 text-sm font-medium text-gray-600 rounded-lg transition-all duration-200
+           hover:text-gray-900;
+  }
+
+  .tab-item-active {
+    @apply bg-white text-medical-primary shadow-sm;
+  }
+
+  /* Professional Stats Card */
+  .stat-card {
+    @apply card bg-gradient-to-br from-white to-gray-50 border-none shadow-sm;
+  }
+
+  .stat-value {
+    @apply text-3xl font-bold text-gray-900;
+  }
+
+  .stat-label {
+    @apply text-sm text-gray-600 mt-1;
+  }
+
+  .stat-change {
+    @apply text-xs font-medium mt-2 flex items-center;
+  }
+
+  .stat-change-positive {
+    @apply stat-change text-green-600;
+  }
+
+  .stat-change-negative {
+    @apply stat-change text-red-600;
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  /* Text Colors */
+  .text-medical-primary {
+    color: var(--medical-primary);
+  }
+
+  .text-medical-secondary {
+    color: var(--medical-secondary);
+  }
+
+  /* Background Colors */
+  .bg-medical-primary {
+    background-color: var(--medical-primary);
+  }
+
+  .bg-medical-secondary {
+    background-color: var(--medical-secondary);
+  }
+
+  /* Gradients */
+  .gradient-medical {
+    @apply bg-gradient-to-r from-medical-primary to-medical-secondary;
+  }
+
+  .gradient-medical-light {
+    @apply bg-gradient-to-r from-medical-primary/10 to-medical-secondary/10;
+  }
+
+  /* Animations */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-slide-down {
+    animation: slideDown 0.3s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+
+  /* Custom Shadows */
+  .shadow-medical {
+    box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.1);
+  }
+
+  .shadow-medical-lg {
+    box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.15);
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive Utilities */
+@media (max-width: 640px) {
+  .hide-mobile {
+    @apply hidden;
+  }
+}
+
+@media (min-width: 641px) {
+  .hide-desktop {
+    @apply hidden;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .no-print {
+    @apply hidden;
+  }
+
+  body {
+    @apply bg-white;
+  }
+
+  .card {
+    @apply shadow-none border-gray-300;
+  }
+}
+
+/* Dark Mode Support */
+.dark {
+  /* Dark mode root styles */
+  --medical-primary: #3b82f6;
+  --medical-secondary: #60a5fa;
+  --medical-success: #22c55e;
+  --medical-warning: #eab308;
+  --medical-danger: #ef4444;
+  --medical-dark: #f9fafb;
+  --medical-light: #1f2937;
+}
+
+.dark body {
+  @apply bg-gray-900 text-gray-100;
+}
+
+.dark .bg-white {
+  @apply bg-gray-800;
+}
+
+.dark .text-gray-900 {
+  @apply text-gray-100;
+}
+
+.dark .text-gray-700 {
+  @apply text-gray-300;
+}
+
+.dark .text-gray-600 {
+  @apply text-gray-400;
+}
+
+.dark .text-gray-500 {
+  @apply text-gray-400;
+}
+
+.dark .border-gray-200 {
+  @apply border-gray-700;
+}
+
+.dark .border-gray-300 {
+  @apply border-gray-600;
+}
+
+.dark .bg-gray-50 {
+  @apply bg-gray-800;
+}
+
+.dark .bg-gray-100 {
+  @apply bg-gray-700;
+}
+
+.dark .hover\:bg-gray-100:hover {
+  @apply bg-gray-700;
+}
+
+.dark .hover\:bg-gray-50:hover {
+  @apply bg-gray-800;
+}
+
+.dark .shadow-sm {
+  @apply shadow-gray-900/20;
+}
+
+.dark .shadow-lg {
+  @apply shadow-gray-900/40;
+}
+
+.dark .card {
+  @apply bg-gray-800 border-gray-700;
+}
+
+.dark .input-field {
+  @apply bg-gray-800 border-gray-600 text-gray-100 placeholder-gray-400;
+}
+
+.dark .dropdown {
+  @apply bg-gray-800 border-gray-700;
+}
+
+.dark .dropdown-item {
+  @apply text-gray-300 hover:bg-gray-700;
+}
+
+/* Focus Visible for Accessibility */
+.focus-visible-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-medical-primary focus-visible:ring-offset-2;
+}
+
+/* Loading Spinner Animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin 2s linear infinite;
+}
+
+/* Pulse Animation for Live Indicators */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Smooth Transitions */
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
